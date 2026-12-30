@@ -1,0 +1,6 @@
+{
+  "name": "Timmy's Pizza & BBQ of Garrett",
+  "description": "Authentic hickory-smoked barbeque, scratch-made pizza, Old World Italian subs, and event catering in Garrett, Indiana since 1999.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

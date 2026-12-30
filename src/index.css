@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Four-Layer Color Architecture: Warm Obsidian Neutrals */
+  --color-obsidian-950: #0E0D0C;
+  --color-obsidian-900: #141210;
+  --color-obsidian-850: #191715;
+  --color-obsidian-800: #221F1C;
+  --color-obsidian-700: #302B27;
+
+  /* Functional Brand Ramps: Crimson Ember & Hickory Amber */
+  --color-ember-400: #F05240;
+  --color-ember-500: #E23421;
+  --color-ember-600: #C72817;
+  --color-ember-700: #9E1E10;
+
+  --color-amber-300: #F9C661;
+  --color-amber-400: #F4A926;
+  --color-amber-500: #DE9116;
+  --color-amber-600: #B9730B;
+
+  /* Text Luminance Scale */
+  --color-ivory-100: #FAF6F0;
+  --color-stone-300: #C6BEB4;
+  --color-stone-400: #9E958B;
+  --color-stone-500: #787068;
+
+  /* Motion Timing Curves (No linear easing) */
+  --ease-spring-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --surface-canvas: #0E0D0C;
+  --surface-card: #161412;
+  --surface-elevated: #1E1B18;
+  --border-subtle: rgba(250, 246, 240, 0.09);
+  --border-hover: rgba(244, 169, 38, 0.34);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--surface-canvas);
+    color: var(--color-ivory-100);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--surface-canvas);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-amber-400);
+    outline-offset: 2px;
+  }
+}
+
+/* Seamless transparent mascot treatment on dark obsidian surfaces */
+.logo-blend {
+  filter: drop-shadow(0 10px 24px rgba(226, 52, 33, 0.22));
+}
+
+.logo-blend-icon {
+  filter: drop-shadow(0 2px 8px rgba(226, 52, 33, 0.2));
+}
+
+/* Bidirectional Horizontal Swipe Track Utilities */
+.swipe-track {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.swipe-track::-webkit-scrollbar {
+  display: none;
+}
+
+.swipe-card {
+  scroll-snap-align: start;
+}
+
+/* Tabular Numerals for Receipt-Rule Pricing */
+.tabular-price {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

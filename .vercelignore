@@ -1,0 +1,11 @@
+.aistudio
+.playwright-cli
+.vercel
+dist
+node_modules
+public/assets/aistudio
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
