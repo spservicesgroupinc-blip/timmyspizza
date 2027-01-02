@@ -1,3 +1,4 @@
+import { DishPhoto } from './DishPhoto';
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Info, Plus, Search, ShoppingBag, X } from 'lucide-react';
@@ -286,7 +287,7 @@ export function FullMenuSection({
             {showcase && (
               <div className="mb-8 grid overflow-hidden rounded-[14px] border border-white/[0.08] bg-[#161412] md:grid-cols-[320px_1fr] items-stretch">
                 <div className="relative h-48 md:h-auto overflow-hidden bg-[#1D1A17]">
-                  <img
+                  <DishPhoto
                     src={showcase.image}
                     alt={showcase.alt}
                     referrerPolicy="no-referrer"
@@ -347,10 +348,9 @@ export function FullMenuSection({
                     <div>
                       {item.image && (
                         <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#1D1A17]">
-                          <img
+                          <DishPhoto
                             src={item.image}
                             alt={item.imageAlt ?? item.name}
-                            loading="lazy"
                             referrerPolicy="no-referrer"
                             className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]"
                           />

@@ -1,3 +1,4 @@
+import { DishPhoto } from './DishPhoto';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AnimatePresence,
@@ -70,6 +71,7 @@ export function HeroSection({
 }: HeroSectionProps) {
   const heroRef = useRef<HTMLElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const [loadedSlide, setLoadedSlide] = useState<number | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
   const [heroSlideIndex, setHeroSlideIndex] = useState(0);
@@ -103,23 +105,25 @@ export function HeroSection({
     [heroSlideIndex]
   );
 
-  // Smooth automatic slideshow cycling (respects hover/focus pause and prefers-reduced-motion)
+  // Give the current photo the connection before fetching the next one.
   useEffect(() => {
-    if (prefersReducedMotion || isSlideshowPaused) return;
-    const timer = window.setInterval(() => {
+    if (prefersReducedMotion || isSlideshowPaused || loadedSlide !== heroSlideIndex) return;
+    const next = (heroSlideIndex + 1) % HERO_SLIDES.length;
+    const image = new Image();
+    image.fetchPriority = 'low';
+    image.src = HERO_SLIDES[next].src;
+    let cancelled = false;
+    const timer = window.setTimeout(async () => {
+      await image.decode().catch(() => {});
+      if (cancelled) return;
       setSlideDirection(1);
-      setHeroSlideIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+      setHeroSlideIndex(next);
     }, AUTO_ADVANCE_MS);
-    return () => window.clearInterval(timer);
-  }, [prefersReducedMotion, isSlideshowPaused]);
-
-  // Preload upcoming slide image so transitions stay silky without decode lag
-  useEffect(() => {
-    const nextSlide = HERO_SLIDES[(heroSlideIndex + 1) % HERO_SLIDES.length];
-    if (!nextSlide) return;
-    const img = new Image();
-    img.src = nextSlide.src;
-  }, [heroSlideIndex]);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [prefersReducedMotion, isSlideshowPaused, heroSlideIndex, loadedSlide]);
 
   const handleTrackScroll = () => {
     const el = trackRef.current;
@@ -186,6 +190,9 @@ export function HeroSection({
               >
                 <img
                   src={currentHeroSlide.src}
+                  fetchPriority="high"
+                  onLoad={() => setLoadedSlide(heroSlideIndex)}
+                  onError={() => setLoadedSlide(heroSlideIndex)}
                   alt={currentHeroSlide.alt}
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover object-center lg:object-[62%_center] opacity-95 lg:opacity-74"
@@ -521,10 +528,9 @@ export function HeroSection({
                   <div>
                     {/* Dish Photography Frame */}
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#1D1A17]">
-                      <img
-                        src={item.image}
+                      <DishPhoto
+                        src={loadedSlide === null ? undefined : item.image}
                         alt={item.imageAlt}
-                        loading="lazy"
                         referrerPolicy="no-referrer"
                         className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                       />

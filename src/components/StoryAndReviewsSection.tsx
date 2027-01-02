@@ -1,3 +1,4 @@
+import { DishPhoto } from './DishPhoto';
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Star } from 'lucide-react';
@@ -87,7 +88,7 @@ export function StoryAndReviewsSection() {
                 transition={{ duration: 0.55, ease: EASE_OUT }}
                 className="relative overflow-hidden rounded-[14px] border border-white/[0.08] bg-[#161412] sm:col-span-2 aspect-[16/10] sm:aspect-auto sm:min-h-[280px] lg:min-h-[320px]"
               >
-                <img
+                <DishPhoto
                   src={ASSETS.bbqPlatter}
                   alt="Timmy's hickory smoked pulled pork sandwich, glazed rib tips, and smoked jumbo wings"
                   referrerPolicy="no-referrer"
@@ -110,7 +111,7 @@ export function StoryAndReviewsSection() {
                 transition={{ duration: 0.52, delay: 0.08, ease: EASE_OUT }}
                 className="overflow-hidden rounded-[14px] border border-white/[0.08] bg-[#161412] aspect-[16/10] sm:aspect-auto sm:h-[200px]"
               >
-                <img
+                <DishPhoto
                   src={ASSETS.chicagoPizza}
                   alt="Cast-iron baked Chicago style double crust pizza from Timmy's"
                   referrerPolicy="no-referrer"
@@ -125,7 +126,7 @@ export function StoryAndReviewsSection() {
                 transition={{ duration: 0.52, delay: 0.14, ease: EASE_OUT }}
                 className="overflow-hidden rounded-[14px] border border-white/[0.08] bg-[#161412] aspect-[16/10] sm:aspect-auto sm:h-[200px]"
               >
-                <img
+                <DishPhoto
                   src={ASSETS.grinderSub}
                   alt="Old World scratch baked French bread Italian Grinder submarine sandwich"
                   referrerPolicy="no-referrer"
